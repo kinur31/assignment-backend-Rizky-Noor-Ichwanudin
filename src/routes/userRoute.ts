@@ -5,16 +5,15 @@ import { deleteUserController, getAllUserController, getUserByIdController, regi
 // import { authenticateToken } from '../middlewares/authMiddleware';
 // import { verifyToken } from '../middlewares/authMiddleware';
 
-const authRouter = express.Router();
-// authRouter.use(authenticateToken as express.RequestHandler);
-
+const router = express.Router();
+// router.use(authenticateToken as express.RequestHandler);
 
 //GET
-authRouter.get('/', getAllUserController);
-authRouter.get('/:id', getUserByIdController)
+router.get('/', getAllUserController);
+router.get('/:id', getUserByIdController)
 
 //POST
-authRouter.post('/', registerValidator, (req, res, next) => {
+router.post('/', registerValidator, (req, res, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
         return res.status(400).json({ errors: errors.array() });
@@ -24,9 +23,9 @@ authRouter.post('/', registerValidator, (req, res, next) => {
 }, registerController); 
 
 //PUT
-authRouter.put('/:id', updateUserController)
+router.put('/:id', updateUserController)
 
 //DELETE
-authRouter.delete('/:id', deleteUserController);
+router.delete('/:id', deleteUserController);
 
-export default authRouter;
+export default router;
