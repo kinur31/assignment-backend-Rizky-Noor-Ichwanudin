@@ -13,3 +13,32 @@ datasource db {
   provider = "mysql"
   url      = env("DATABASE_URL")
 }
+
+model Pengguna {
+  id        String   @id @default(uuid()) 
+  name      String
+  email     String   @unique
+  password  String
+  nik       String   @unique
+  role      Role     @default(user)
+  posts     Post[]   // Relasi one-to-many (Pengguna memiliki banyak Post)
+
+  @@map("pengguna")
+}
+
+model Post {
+  id        String   @id @default(uuid())
+  title     String
+  content   String   @db.Text
+  userId    String   
+  createdAt DateTime  @default(now()) @db.Timestamp(0)
+  updatedAt DateTime  @updatedAt @db.Timestamp(0)
+  user      Pengguna @relation(fields: [userId], references: [id]) // Relasi many-to-one ke Pengguna
+
+  @@map("post")
+}
+
+enum Role {
+  admin
+  user
+}
